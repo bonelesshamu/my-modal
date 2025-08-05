@@ -3,7 +3,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 30vw;
+  width: auto;
   height: auto;
   margin: 0;
   padding: 1.5rem;
@@ -20,35 +20,71 @@
   gap: 1rem;
 }
 
-.confirm-icon {
-  font-size: 5rem; /* アイコンサイズ調整 */
-  color: #f39c12; /* 警告色（必要に応じて変更） */
+.confirm-icon-wrapper {
+  display: flex;
+  align-items: center;
+  height: 3rem; /* アイコンの高さに合わせる */
+}
+
+.confirm-title-wrapper {
+  display: flex;
+  align-items: center;
+  margin: auto 0;
+  height: 3rem; /* 同じ高さにすることで中央揃え */
+}
+
+.confirm-icon-info {
+  font-size: 3rem;
+  color: #6666ff;
+  align-items: center;
+  height: 100%;
+  display: flex;
+}
+
+.confirm-icon-warning {
+  font-size: 3rem;
+  color: #f39c12;
+  align-items: center;
+  height: 100%;
+  display: flex;
+}
+
+.confirm-icon-error {
+  font-size: 3rem;
+  color: #ff0000;
+  align-items: center;
+  height: 100%;
+  display: flex;
 }
 
 .confirm-title {
-  font-size: 3rem;
+  font-size: 2rem;
   color: #333;
-  margin: 0;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.2rem;
+  height: 100%;
+  display: inline-flex;
 }
 
 .confirm-texts {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
   display: flex;
   flex-direction: column;
 }
 
 .confirm-message {
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.5rem;
   color: #333;
 }
 
 .confirm-buttons {
-  margin-top: 2rem;
+  margin-top: 3rem;
   display: flex;
   justify-content: space-between;
   align-items: stretch;
-  gap: 2rem;
+  gap: 5vw;
 }
 
 .cancel-button,
@@ -57,12 +93,12 @@
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 10px;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: bold;
   cursor: pointer;
   cursor: pointer;
-  width: 10vw;
-  height: 4rem;
+  width: 5vw;
+  height: 3rem;
 }
 
 .cancel-button {

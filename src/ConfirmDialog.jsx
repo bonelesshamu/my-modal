@@ -7,9 +7,16 @@ import {
   DialogActions,
   Button,
 } from '@mui/material';
-import { IoMdWarning } from "react-icons/io";
-import { IoIosInformationCircle } from "react-icons/io";
+import { IoMdWarning, IoIosInformationCircle } from "react-icons/io";
+import { VscError } from "react-icons/vsc";
 import './confirmModal.css';
+
+const iconMap = {
+  "warning": <IoMdWarning className="confirm-icon-warning" />,
+  "error": <VscError className="confirm-icon-error" />,
+  "information": <IoIosInformationCircle className="confirm-icon-info" />,
+};
+
 
 const ConfirmDialog = ({
   open,
@@ -21,25 +28,17 @@ const ConfirmDialog = ({
   onClose,
 }) => {
   return (
-    // <Dialog open={open} onClose={() => onClose(false)}>
-    //   <DialogTitle>{title}</DialogTitle>
-    //   <DialogContent>
-    //     <DialogContentText>{message}</DialogContentText>
-    //   </DialogContent>
-    //   <DialogActions>
-    //     <Button onClick={() => onClose(false)}>{cancelText}</Button>
-    //     <Button onClick={() => onClose(true)} variant="contained" color="primary" autoFocus>
-    //       {confirmText}
-    //     </Button>
-    //   </DialogActions>
-    // </Dialog>
     <dialog className="confirm-dialog" open={open} onClose={() => onClose(false)}>
       <div className="confirm-header">
-        {mark === "warning" ? <IoMdWarning className="confirm-icon" /> : <IoIosInformationCircle className="confirm-icon" />}
-        <p className="confirm-title">{title}</p>
+        <div className="confirm-icon-wrapper">
+          {iconMap[mark] || null}
+        </div>
+        <div className="confirm-title-wrapper">
+          <span className="confirm-title">{title}</span>
+        </div>
       </div>
       <div className="confirm-texts">
-        <p className="confirm-message">{message}</p>
+        <span className="confirm-message">{message}</span>
       </div>
       <div className="confirm-buttons">
         <button className="ok-button" onClick={() => onClose(false)}>OK</button>

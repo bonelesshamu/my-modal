@@ -32,6 +32,7 @@ export const ConfirmProvider = ({ children }) => {
         <ConfirmDialog
           open={true}
           title={dialogOptions.title}
+          mark={dialogOptions.mark}
           message={dialogOptions.message}
           confirmText={dialogOptions.confirmText}
           cancelText={dialogOptions.cancelText}

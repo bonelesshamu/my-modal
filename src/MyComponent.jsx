@@ -24,6 +24,38 @@ function MyComponent() {
         }
     }
 
+    const handleOnError = async () => {
+        const result = await confirm({
+        title: 'MSG003002I001',
+        mark: "error",
+        message: '本当に削除しますか？',
+        confirmText: '削除する',
+        cancelText: 'キャンセル',
+        });
+
+        if (result) {
+        console.log('削除しました');
+        } else {
+        console.log('キャンセルされました');
+        }
+    }
+
+    const handleOnInfo = async () => {
+        const result = await confirm({
+        title: '削除確認',
+        mark: "information",
+        message: '本当に削除しますか？',
+        confirmText: '削除する',
+        cancelText: 'キャンセル',
+        });
+
+        if (result) {
+        console.log('削除しました');
+        } else {
+        console.log('キャンセルされました');
+        }
+    }
+
     useEffect(() => {
         fetch("http://localhost:3000")
             .then(response => response.json())
@@ -43,7 +75,12 @@ function MyComponent() {
             {loading ? <p>読み込み中...</p> : <p>データ: {data?.title}</p>}
             <ConfirmButton mode="warning"/>
             <ConfirmButton mode="information"/>
-            <button onClick={handleOnClick}>ほげほげ</button>
+            <button onClick={handleOnClick}>警告</button>
+            <br/>
+            <button onClick={handleOnError}>エラー</button>
+            <br/>
+            <button onClick={handleOnInfo}>情報</button>
+            <br/>
         </div>
     );
 }
