@@ -1,0 +1,85 @@
+.confirm-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30vw;
+  height: auto;
+  margin: 0;
+  padding: 1.5rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.confirm-icon {
+  font-size: 5rem; /* アイコンサイズ調整 */
+  color: #f39c12; /* 警告色（必要に応じて変更） */
+}
+
+.confirm-title {
+  font-size: 3rem;
+  color: #333;
+  margin: 0;
+}
+
+.confirm-texts {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.confirm-message {
+  margin: 0;
+  font-size: 2rem;
+  color: #333;
+}
+
+.confirm-buttons {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.cancel-button,
+.ok-button {
+  flex: 1; /* 均等に広がる */
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  cursor: pointer;
+  width: 10vw;
+  height: 4rem;
+}
+
+.cancel-button {
+  background-color: #eee;
+  color: #333;
+}
+
+.ok-button {
+  background-color: #007bff;
+  color: white;
+}
+
+.cancel-button:hover {
+  background-color: #ddd;
+}
+
+.ok-button:hover {
+  background-color: #0056b3;
+}
+
